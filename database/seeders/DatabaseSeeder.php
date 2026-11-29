@@ -20,8 +20,16 @@ class DatabaseSeeder extends Seeder
         foreach ($permissions as $name) {
             Permission::findOrCreate($name, 'web');
         }
-        Role::findOrCreate('Super Admin', 'web')->syncPermissions($permissions);
-        Role::findOrCreate('Admin SDM', 'web')->syncPermissions(array_diff($permissions, ['user.manage', 'role.manage', 'period.revise']));
-        Role::findOrCreate('Internal Viewer', 'web')->syncPermissions(['template.view', 'period.view', 'personnel.view', 'position_requirement.view', 'export.personnel', 'export.position_requirement']);
+        $this->ensureSdmPermissions('Super Admin', $permissions);
+        $this->ensureSdmPermissions('Admin SDM', array_diff($permissions, ['user.manage', 'role.manage', 'period.revise']));
+        $this->ensureSdmPermissions('Internal Viewer', ['template.view', 'period.view', 'personnel.view', 'position_requirement.view', 'export.personnel', 'export.position_requirement']);
+        $this->call([PakPermissionSeeder::class, FunctionalMasterSeeder::class]);
+    }
+
+    private function ensureSdmPermissions(string $name, array $permissions): void
+    {
+        $role = Role::findOrCreate($name, 'web');
+        // Reseeding must preserve explicit grants, including non-PAK custom permissions.
+        $role->givePermissionTo($permissions);
     }
 }
