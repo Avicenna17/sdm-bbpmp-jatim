@@ -25,6 +25,7 @@ use App\Policies\Pak\PakCasePolicy;
 use App\Policies\Pak\PakEventPolicy;
 use App\Policies\Pak\PakRuleSetPolicy;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -42,6 +43,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        URL::useOrigin(config('app.url'));
         Gate::policy(EmployeeProfile::class, EmployeeProfilePolicy::class);
         Gate::policy(EmployeeRankHistory::class, EmployeeRankHistoryPolicy::class);
         Gate::policy(EmployeePositionHistory::class, EmployeePositionHistoryPolicy::class);
