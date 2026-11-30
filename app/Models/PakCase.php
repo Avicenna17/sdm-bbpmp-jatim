@@ -34,6 +34,11 @@ class PakCase extends PakModel
         return $this->hasMany(PakConversionRun::class);
     }
 
+    public function ledgerRevisions()
+    {
+        return $this->hasMany(PakLedgerRevision::class);
+    }
+
     public function creator()
     {
         return $this->belongsTo(User::class, 'created_by');

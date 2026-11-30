@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/Support/Pak/phase03a-mysql-bootstrap.php"
+         cacheResult="false" colors="true">
+    <!-- Requires a separately approved host/container ownership preflight. -->
+    <testsuites>
+        <testsuite name="Phase 03A disposable MariaDB ledger foundation">
+            <file>tests/Feature/Pak/LedgerRequestTest.php</file>
+            <file>tests/Feature/Pak/LedgerExactValueTest.php</file>
+            <file>tests/Feature/Pak/LedgerModelTest.php</file>
+            <file>tests/Feature/Pak/LedgerSchemaTest.php</file>
+        </testsuite>
+    </testsuites>
+    <php>
+        <env name="APP_ENV" value="testing" force="true"/>
+        <env name="APP_CONFIG_CACHE" value="bootstrap/cache/phase03a-mariadb-test-config.php" force="true"/>
+        <env name="DB_CONNECTION" value="mysql" force="true"/>
+        <env name="DB_HOST" value="127.0.0.1" force="true"/>
+        <env name="DB_PORT" value="33318" force="true"/>
+        <env name="DB_DATABASE" value="sdm_pak_phase03a_test" force="true"/>
+        <env name="DB_USERNAME" value="pak_phase03a_runner" force="true"/>
+        <!-- DB_PASSWORD must be supplied as a nonblank process environment value. -->
+        <env name="DB_URL" value="" force="true"/>
+        <env name="DB_SOCKET" value="" force="true"/>
+        <env name="PAK_DISPOSABLE_DB" value="sdm_pak_phase03a_test" force="true"/>
+        <env name="CACHE_STORE" value="array" force="true"/>
+        <env name="SESSION_DRIVER" value="array" force="true"/>
+        <env name="QUEUE_CONNECTION" value="sync" force="true"/>
+        <env name="MAIL_MAILER" value="array" force="true"/>
+        <env name="BCRYPT_ROUNDS" value="4" force="true"/>
+    </php>
+</phpunit>
