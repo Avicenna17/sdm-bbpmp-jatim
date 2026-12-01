@@ -12,6 +12,7 @@
             <file>tests/Feature/Pak/LedgerSchemaTest.php</file>
             <file>tests/Feature/Pak/LedgerAuthorizationTest.php</file>
             <file>tests/Feature/Pak/LedgerPermissionBaselineTest.php</file>
+            <file>tests/Feature/Pak/LedgerQueryTest.php</file>
         </testsuite>
     </testsuites>
     <php>
