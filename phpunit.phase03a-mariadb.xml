@@ -10,6 +10,8 @@
             <file>tests/Feature/Pak/LedgerExactValueTest.php</file>
             <file>tests/Feature/Pak/LedgerModelTest.php</file>
             <file>tests/Feature/Pak/LedgerSchemaTest.php</file>
+            <file>tests/Feature/Pak/LedgerAuthorizationTest.php</file>
+            <file>tests/Feature/Pak/LedgerPermissionBaselineTest.php</file>
         </testsuite>
     </testsuites>
     <php>
