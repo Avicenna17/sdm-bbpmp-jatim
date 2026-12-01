@@ -3,7 +3,7 @@
         <img
             src="{{ asset('images/logo-bbpmp-jatim.png') }}"
             alt="Kemendikdasmen — BBPMP Provinsi Jawa Timur"
-            style="display:block;width:100%;height:104px;object-fit:cover;object-position:center"
+            style="display:block;width:100%;height:88px;object-fit:contain;object-position:center"
         >
 
         {{ \Filament\Support\Facades\FilamentView::renderHook(\Filament\View\PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE, scopes: $this->getRenderHookScopes()) }}

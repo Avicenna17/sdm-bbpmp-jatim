@@ -2,15 +2,36 @@
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between gap-2 sm:gap-4 min-h-[3.75rem] py-2 sm:py-0 sm:h-20">
 
-                <a href="{{ route('dashboard') }}" class="flex items-center gap-2 sm:gap-3.5 min-w-0 group focus:outline-none">
-                    <div class="flex-shrink-0 w-9 h-9 sm:w-12 sm:h-12 md:w-13 md:h-13 rounded-xl p-0.5 flex items-center justify-center">
-                        <div class="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
-                            <img src="{{ asset('logo.png') }}" alt="Logo BBPMP Jatim" class="h-9 sm:h-12 md:h-14 w-auto object-contain group-hover:scale-105 transition-transform duration-200" />
-                        </div>
+                <a href="{{ route('dashboard') }}" class="flex items-center gap-2 sm:gap-4 min-w-0 group focus:outline-none sm:h-full py-0.5">
+                    <div class="flex-shrink-0 flex items-center">
+                        <img
+                            src="{{ asset('images/logo-bbpmp-jatim.png') }}"
+                            alt="Logo BBPMP Jatim"
+                            class="h-7 min-[380px]:h-8 sm:h-9 md:h-10 lg:h-11 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
+                        />
                     </div>
-                    <div class="min-w-0">
-                        <h1 class="text-[11px] min-[360px]:text-xs sm:text-base lg:text-lg font-bold text-slate-900 leading-tight tracking-tight">
-                            PORTAL DATA KEPEGAWAIAN BBPMP JATIM
+
+                     <!-- <div class="flex-shrink-0 flex items-center">
+                        <img
+                            src="{{ asset('logo_bbpmp.png') }}"
+                            alt="Logo BBPMP Jatim"
+                            class="h-18 min-[380px]:h-8 sm:h-9 md:h-10 lg:h-18 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
+                        />
+                    </div> -->
+
+                    <!-- Divider -->
+                    <div
+                        class="w-0.5 bg-slate-400 flex-shrink-0 self-center mx-0.5 sm:mx-1.5"
+                        style="width: 2px; min-width: 2px; height: 28px; background-color: #94a3b8; border-radius: 9999px;"
+                        aria-hidden="true"
+                    ></div>
+
+                    <!-- Text Title & Subtitle -->
+                    <div class="min-w-0 flex flex-col justify-center">
+                        <h1 class="font-extrabold text-slate-900 leading-tight tracking-tight uppercase">
+                            <span class="sm:hidden block text-[10px] min-[360px]:text-[11px] leading-tight">Portal Data</span>
+                            <span class="sm:hidden block text-[10px] min-[360px]:text-[11px] text-slate-700 leading-tight">Kepegawaian</span>
+                            <span class="hidden sm:inline sm:text-sm md:text-base lg:text-lg">Portal Data Kepegawaian BBPMP Jatim</span>
                         </h1>
                         <p class="text-xs text-slate-500 font-medium hidden md:block truncate">
                             Sistem Informasi DUK & Peta Kebutuhan Jabatan (ABK)
@@ -28,11 +49,18 @@
                         <span data-public-period>Periode • {{ $period?->label ?? 'Belum dipublikasikan' }}</span>
                     </div>
 
-                    <a href="{{ route('filament.admin.auth.login') }}" class="group inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-xl bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 hover:to-indigo-800 text-white text-[11px] sm:text-sm font-semibold shadow-md shadow-blue-950/15 hover:shadow-lg hover:shadow-blue-900/25 transition-all duration-200 transform hover:-translate-y-0.5 whitespace-nowrap flex-shrink-0">
-                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 flex-shrink-0 group-hover:rotate-12 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <a href="{{ route('filament.admin.auth.login') }}" class="group inline-flex items-center justify-center gap-2 p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 hover:to-indigo-800 text-white text-xs sm:text-sm font-semibold shadow-md shadow-blue-950/15 hover:shadow-lg hover:shadow-blue-900/25 transition-all duration-200 transform hover:-translate-y-0.5 whitespace-nowrap flex-shrink-0" title="Login Admin" aria-label="Login Admin">
+                        <!-- Icon Login (Khusus Mode Mobile) -->
+                        <svg class="w-4 h-4 text-amber-400 flex-shrink-0 sm:hidden group-hover:translate-x-0.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4m-5-4 5-5-5-5m5 5H3"/>
+                        </svg>
+
+                        <!-- Icon Gembok (Mode Desktop/Tablet) -->
+                        <svg class="w-4 h-4 text-amber-400 flex-shrink-0 hidden sm:inline-block group-hover:rotate-12 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                         </svg>
-                        <span>Login Admin</span>
+
+                        <span class="hidden sm:inline">Login Admin</span>
                     </a>
                 </div>
             </div>

@@ -28,7 +28,7 @@
                     </h2>
 
                     <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        Sistem pemantauan agregat formasi pegawai, pemenuhan Analisis Beban Kerja (ABK), profil kepangkatan DUK, dan proyeksi suksesi pensiun menggunakan DUK per periode dan Peta Jabatan terbaru yang telah dipublikasikan.
+                        Sistem pemantauan agregat formasi pegawai, profil kepangkatan DUK, dan proyeksi suksesi pensiun menggunakan DUK per periode dan Peta Jabatan terbaru yang telah dipublikasikan.
                     </p>
 
                     <!-- Trust & Compliance Badges -->
@@ -39,7 +39,7 @@
                         </div>
                         <div class="inline-flex items-center gap-1.5 text-xs text-slate-300 bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg">
                             <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7c-2 0-3 1-3 3zM9 12h6M12 9v6"/></svg>
-                            <span>Terintegrasi Formasi ABK & DUK</span>
+                            <span>Terintegrasi Formasi Jabatan & DUK</span>
                         </div>
                     </div>
                 </div>
