@@ -90,17 +90,24 @@ final class LedgerPreparationDependencies extends ConversionPreviewDependencies
                 $this->lookups[$bucket][$candidate] = [];
             }
             $instance = new $model;
-            $ranked = DB::table($instance->getTable().' as child')
+            $witnesses = DB::table($instance->getTable().' as child')
                 ->joinSub($requests, 'requested', fn ($join) => $join->on('child.'.$column, '=', 'requested.lookup_key'))
                 ->where('child.pak_rule_set_id', $ruleSetId)
                 ->select('child.*', 'requested.lookup_slot')
-                ->selectRaw('ROW_NUMBER() OVER (PARTITION BY requested.lookup_slot ORDER BY child.id) AS lookup_rank');
+                ->where(function ($query) use ($instance, $column) {
+                    // MariaDB 10.5.10 rejects window functions with ONLY_FULL_GROUP_BY.
+                    // Count earlier witnesses using the ORIGINAL requested key and the same rule set.
+                    $query->from($instance->getTable().' as earlier')->selectRaw('COUNT(*)')
+                        ->whereColumn('earlier.pak_rule_set_id', 'child.pak_rule_set_id')
+                        ->whereColumn('earlier.'.$column, 'requested.lookup_key')
+                        ->whereColumn('earlier.id', '<', 'child.id');
+                }, '<', 2);
             // SQL equality preserves each engine's collation semantics, including corrupt case variants.
             // Only the first two witnesses matter: 0/1/>1 classification remains resolver-owned.
-            foreach (DB::query()->fromSub($ranked, 'ranked')->where('lookup_rank', '<=', 2)->orderBy('lookup_slot')->orderBy('lookup_rank')->get() as $row) {
+            foreach ($witnesses->orderBy('requested.lookup_slot')->orderBy('child.id')->get() as $row) {
                 $attributes = (array) $row;
                 $candidate = $batch[(int) $attributes['lookup_slot']];
-                unset($attributes['lookup_slot'], $attributes['lookup_rank']);
+                unset($attributes['lookup_slot']);
                 $this->lookups[$bucket][$candidate][] = $attributes;
             }
         }
